@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spectrogram Painter</title>
+    <meta name="description" content="Turn a picture into sound and watch it come back in the spectrogram." />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23120f0d'/%3E%3Cpath d='M6 19v-6m5 11V8m5 18V6m5 16V10m5 9v-6' stroke='%23f0913f' stroke-width='3'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Spectrogram Painter</h1>
+      <p>Turn a picture into sound and watch it come back in the spectrogram.</p>
+      <button id="open-sound" type="button" class="link">Open a sound</button>
+      <a href="https://github.com/speedyjohn/spectrogram-painter">Source</a>
+    </header>
+
+    <main>
+      <div id="views" role="group" aria-label="View">
+        <button id="view-picture" type="button" aria-pressed="true">Picture</button>
+        <button id="view-sound" type="button" aria-pressed="false" disabled>Sound</button>
+      </div>
+
+      <div id="stage">
+        <ul id="pitch" aria-hidden="true"></ul>
+        <div id="frame">
+          <canvas id="picture" aria-label="Picture. Draw here with a mouse or a finger."></canvas>
+          <canvas id="spectrogram" role="img" aria-label="Spectrogram of the sound" hidden></canvas>
+          <div id="cover" hidden></div>
+          <div id="playhead" hidden></div>
+          <p id="empty" hidden>Drop a picture here, type something or just draw.</p>
+        </div>
+        <ul id="time" aria-hidden="true"></ul>
+      </div>
+
+      <form id="picture-tools" class="tools">
+        <button id="open-picture" type="button">Open picture</button>
+        <input
+          id="text"
+          type="text"
+          maxlength="24"
+          placeholder="Write text"
+          aria-label="Text on the picture"
+        />
+        <label>Brush <input id="brush" type="range" min="4" max="80" value="18" /></label>
+        <label class="check"><input id="eraser" type="checkbox" />Eraser</label>
+        <label class="check"><input id="invert" type="checkbox" />Invert</label>
+        <button id="undo" type="button" class="link" disabled>Undo</button>
+        <button id="clear" type="button" class="link">Clear</button>
+        <div class="settings">
+          <select id="seconds" aria-label="Length">
+            <option value="5">5 seconds</option>
+            <option value="10" selected>10 seconds</option>
+            <option value="20">20 seconds</option>
+          </select>
+          <select id="range" aria-label="Pitch">
+            <option value="200-14000" selected>200 Hz - 14 kHz</option>
+            <option value="200-7000">200 Hz - 7 kHz</option>
+            <option value="2000-19000">2 - 19 kHz</option>
+          </select>
+          <button id="make" type="submit" class="primary">Make sound</button>
+        </div>
+      </form>
+
+      <div id="sound-tools" class="tools" hidden>
+        <button id="play" type="button" class="primary">Play</button>
+        <input id="position" type="range" min="0" max="1" step="0.001" value="0" aria-label="Position" />
+        <output id="clock"></output>
+        <a id="download" class="button">Download WAV</a>
+      </div>
+
+      <p id="message" role="status"></p>
+    </main>
+
+    <input id="picture-file" type="file" accept="image/*" hidden />
+    <input id="sound-file" type="file" accept="audio/*" hidden />
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
